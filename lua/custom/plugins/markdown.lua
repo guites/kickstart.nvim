@@ -44,9 +44,10 @@ return {
     'iamcco/markdown-preview.nvim',
     cmd = { 'MarkdownPreview', 'MarkdownPreviewStop', 'MarkdownPreviewToggle' },
     ft = { 'markdown' },
-    build = function()
-      vim.fn['mkdp#util#install']()
-    end,
+    -- Build from source rather than vim.fn['mkdp#util#install'](): the upstream
+    -- prebuilt binary is a pkg snapshot of an old Node and segfaults against
+    -- glibc 2.39, so the plugin falls back to `node app/index.js` instead.
+    build = 'cd app && npm install',
     init = function()
       vim.g.mkdp_filetypes = { 'markdown' }
       -- Keep the browser tab open when switching buffers; closing it is explicit.
